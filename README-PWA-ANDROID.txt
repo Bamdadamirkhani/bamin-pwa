@@ -1,4 +1,4 @@
-# BAMIN V15.1 — PWA compatibility repair
+# BAMIN V15.2 — PWA compatibility repair
 
 ## Deploy to Netlify
 1. Extract this ZIP.

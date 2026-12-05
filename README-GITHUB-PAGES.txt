@@ -1,4 +1,4 @@
-# BAMIN V15.1 — GitHub Pages deployment
+# BAMIN V15.2 — GitHub Pages deployment
 
 ## Publish
 1. Create a new GitHub repository named `bamin-pwa` (public is simplest for GitHub Free Pages).
