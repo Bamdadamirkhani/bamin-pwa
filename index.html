@@ -13,7 +13,7 @@
 <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>BAMIN | سامانه مدیریت مالی و حسابداری املاک</title>
+<title>BAMIN V15.5 | سامانه مدیریت مالی و حسابداری املاک</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
 :root{--bg:#0b1220;--panel:#111c2e;--panel2:#18263b;--line:#293950;--gold:#d6ae63;--gold2:#f0d49b;--txt:#f4f6fa;--muted:#9eacc0;--green:#36b786;--red:#ef7777;--blue:#79a9e8;--shadow:0 12px 32px #0003}
@@ -228,7 +228,7 @@ body.light .detail-dialog{background:#fff;color:#172236;border-color:#d8c49b;box
 <div class="app">
 <header class="top">
  <div class="brand"><div class="logo">B</div><div><h1>BAMIN</h1><small>سامانه مدیریت مالی و حسابداری دفتر املاک</small></div></div>
- <div class="top-actions"><button class="btn back-button" id="backBtn" type="button" onclick="goBack()" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6M9 12h11"/></svg></button><button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر حالت روشن و تاریک" onclick="toggleTheme()">☾</button><button class="btn" id="installAppBtn" type="button" hidden onclick="installApp()">نصب برنامه</button></div>
+ <div class="top-actions"><button class="btn back-button" id="backBtn" type="button" onclick="goBack()" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6M9 12h11"/></svg></button><button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر حالت روشن و تاریک" onclick="toggleTheme()">☾</button></div>
 </header>
 <nav class="nav" id="nav">
  <button class="active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-label">داشبورد</span></button>
@@ -284,6 +284,7 @@ body.light .detail-dialog{background:#fff;color:#172236;border-color:#d8c49b;box
     <div class="field full"><label>مشاوران شریکِ نوشتن قرارداد</label><div class="actions"><label><input type="radio" name="customerSplitMode" value="equal" checked onchange="toggleCustomerSplit()"> تقسیم مساوی خودکار</label><label><input type="radio" name="customerSplitMode" value="custom" onchange="toggleCustomerSplit()"> درصدهای متفاوت</label></div><div id="customerPartnerRows"></div><button class="btn small" type="button" onclick="addPartnerRow('customerPartnerRows','customer')">+ افزودن شریک قرارداد</button><span class="hint">در حالت مساوی، درصدها خودکار محاسبه می‌شوند. در حالت متفاوت، درصد همه شرکا باید دقیقاً ۱۰۰٪ شود. مشاور اصلی در صورت وجود شریک‌ها الزامی نیست.</span></div>
     <div class="field full"><label>فایل اشتراکی با املاک دیگر (اختیاری)</label><div class="formgrid"><div class="field"><label>نام املاک همکار</label><input id="cPartnerAgency" placeholder="مثلاً املاک همکار"></div><div class="field"><label>درصد سهم املاک همکار از مبلغ پس از کسر ۱۰٪ کسورات</label><input id="cPartnerAgencyPercent" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="مثلاً ۳۰ یا ۵۰"></div></div><span class="hint">ابتدا ۱۰٪ کسورات از کل کمیسیون کم می‌شود؛ سپس درصد املاک همکار از مبلغ باقی‌مانده محاسبه و پرداخت می‌شود. در این حالت حق فایل جداگانه از مشاوران کسر نمی‌شود.</span></div>
     <div class="field full"><label>بازدیدکنندگان</label><div id="visitorRows"></div><button class="btn small" type="button" onclick="addVisitorRow()">+ افزودن بازدیدکننده</button><span class="hint">برای هر بازدیدکننده نام را انتخاب و تعداد بازدید را وارد کنید. نرخ هر نفر طبق تنظیمات محاسبه می‌شود.</span></div>
+    <div class="field"><label>مدیر دفتر (در صورت تخصیص)</label><select id="cOfficeManager"><option value="">انتخاب مدیر</option></select></div>
     <div class="field full"><label>مدیران قرارداد (سهم از سهم دفتر پس از کسورات)</label><div id="contractManagerRows"></div><button class="btn small" type="button" onclick="addContractManagerRow()">+ افزودن مدیر قرارداد</button><span class="hint">برای هر مدیر، درصد مستقل وارد کنید. درصدها از سهم دفتر محاسبه می‌شوند؛ ممکن است یک مدیر ۷٪، دیگری ۳٪ یا صفر بگیرد. مجموع تخصیص مدیران نباید از ۱۰۰٪ سهم دفتر بیشتر شود.</span></div>
 
     <div class="field"><label>شیرینی مستقیم آبدارچی (کاملاً جدا از کمیسیون)</label><input id="cCaretakerTip" type="number" min="0" inputmode="numeric" placeholder="در صورت پرداخت، مبلغ را ثبت کنید"></div><div class="field"><label>پرداخت‌کننده شیرینی</label><select id="cCaretakerTipPayer"><option value="">ثبت نشده</option><option value="owner">مالک</option><option value="tenant">مستأجر</option><option value="both">مالک و مستأجر</option><option value="other">سایر / نامشخص</option></select></div><div class="field full" style="border:1px solid var(--border);border-radius:12px;padding:12px"><label style="display:flex;align-items:center;gap:9px"><input id="cHasJanitor" type="checkbox" style="width:auto;min-height:0"> این واحد سرایدار دارد</label><div class="formgrid" style="margin-top:10px"><div class="field"><label>نام سرایدار</label><input id="cJanitorName" placeholder="نام سرایدار واحد" disabled></div><div class="field"><label>مبلغ سرایدار (تومان)</label><input id="cJanitorAmount" type="number" min="0" inputmode="numeric" placeholder="مبلغ متغیر" disabled></div></div><span class="hint">مبلغ سرایدار پس از آبدارچی و پیش از حق فایل، فقط از سهم مشاوران کم می‌شود.</span></div><div class="field full"><label>توضیحات</label><textarea id="cNotes"></textarea></div>
@@ -296,7 +297,7 @@ body.light .detail-dialog{background:#fff;color:#172236;border-color:#d8c49b;box
 </section>
 
 <section class="page" id="contracts">
- <div class="section"><div><h2>قراردادها</h2><div class="hint">ثبت قرارداد جدید، مشاهده و مدیریت قراردادهای دفتر</div></div><button class="btn primary" onclick="resetContract();showPage('contract')">＋ افزودن قرارداد</button><input id="contractSearch" placeholder="جست‌وجوی شماره، مالک یا مستأجر" style="max-width:280px;background:#0c1727;color:white;border:1px solid #33445d;border-radius:9px;padding:10px" oninput="renderContracts()"></div>
+ <div class="section"><div><h2>قراردادها</h2><div class="hint">ثبت قرارداد جدید، مشاهده و مدیریت قراردادهای دفتر</div></div><button class="btn primary" onclick="openNewContract()">＋ افزودن قرارداد</button><input id="contractSearch" placeholder="جست‌وجوی شماره، مالک یا مستأجر" style="max-width:280px;background:#0c1727;color:white;border:1px solid #33445d;border-radius:9px;padding:10px" oninput="renderContracts()"></div>
  <div class="card" id="contractTable"></div>
 </section>
 
@@ -457,7 +458,7 @@ function fmt(n){return Math.round(Number(n)||0).toLocaleString('fa-IR',{maximumF
 function money(n){return fmt(n)+' تومان'}
 function normalizeDigits(v){return String(v??'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٬،,]/g,'').trim()}
 function num(id){let el=document.getElementById(id);return Math.max(0,Number(normalizeDigits(el?.value))||0)}
-function val(id){return document.getElementById(id).value.trim()}
+function val(id){const el=document.getElementById(id);return el?.value?.trim()||''}
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function activeStaff(){return db.staff.filter(x=>x.active!==false)}
 function fillSelect(id,includeBlank=true){let el=document.getElementById(id);if(!el)return;let old=el.value;el.innerHTML=(includeBlank?'<option value="">انتخاب کنید</option>':'')+activeStaff().map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}</option>`).join('');if([...el.options].some(o=>o.value===old))el.value=old}
@@ -518,6 +519,22 @@ function liveCalc(){
 function parseNames(s){return s.split(/[,،\n]/).map(x=>x.trim()).filter(Boolean)}
 function findStaffId(name){let s=activeStaff().find(x=>x.name.toLowerCase()===name.toLowerCase());return s?.id||''}
 function parseVisitors(s){return s.split(/[;\n؛]+/).map(line=>{let p=line.split(':');if(p.length<2)return null;let id=findStaffId(p[0].trim()),count=Math.max(0,parseInt(p.slice(1).join(':'))||0);return id&&count?{id,count}:null}).filter(Boolean)}
+function openNewContract(){
+ // Navigate first: even if a form reset/calculation encounters a browser-side error,
+ // the contract editor must still become visible.
+ showPage('contract');
+ try { resetContract(); }
+ catch(error) {
+  console.error('BAMIN: new contract form initialization failed:', error);
+  const form=document.getElementById('contractForm');
+  if(form){
+   try{form.reset();}catch(resetError){console.error(resetError)}
+   const edit=document.getElementById('cEditId');if(edit)edit.value='';
+   const title=document.getElementById('contractFormTitle');if(title)title.textContent='ثبت قرارداد جدید';
+  }
+  alert('فرم قرارداد باز شد، اما آماده‌سازی خودکار فرم با خطا روبه‌رو شد. صفحه را تازه‌سازی کنید؛ جزئیات خطا در Console ثبت شده است.');
+ }
+}
 function resetContract(){document.getElementById('contractForm').reset();document.getElementById('cEditId').value='';document.getElementById('contractFormTitle').textContent='ثبت قرارداد جدید';document.querySelector('#contractForm button[type=submit]').textContent='ثبت نهایی قرارداد';['filePartnerRows','customerPartnerRows','visitorRows','contractManagerRows'].forEach(id=>document.getElementById(id).innerHTML='');document.querySelector('input[name=customerSplitMode][value=equal]').checked=true;document.getElementById('cCaretakerTip').value='';document.getElementById('cCaretakerTipPayer').value='';document.getElementById('cHasJanitor').checked=false;['cJanitorName','cJanitorAmount'].forEach(id=>{document.getElementById(id).value='';document.getElementById(id).disabled=true});['cPartnerAgency','cPartnerAgencyPercent'].forEach(id=>document.getElementById(id).value='');setJalaliInput('cDate',gregorianISODate());document.getElementById('cTime').value=new Date().toTimeString().slice(0,5);liveCalc()}
 const pageParents={contract:'contracts',staff:'members',managers:'members',staffAnalytics:'members',debts:'settlements',officeFinance:'settlements',expenses:'settlements',reports:'settings',archive:'settings',paymentHistory:'settlements',paymentSchedule:'settlements'};let currentPage='dashboard';
 function showPage(p){if(!document.getElementById(p))return;currentPage=p;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));let parent=pageParents[p]||p;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===parent));let back=document.getElementById('backBtn');if(back)back.hidden=!pageParents[p];try{sessionStorage.setItem('bamdad_active_page',p)}catch(e){}window.scrollTo({top:0,behavior:'smooth'});if(p==='contracts')renderContracts();if(p==='staff')renderStaff();if(p==='staffAnalytics')renderStaffAnalytics();if(p==='managers')renderManagers();if(p==='settlements')renderSettlements();if(p==='paymentHistory')renderPaymentHistory();if(p==='paymentSchedule')renderPaymentSchedule();if(p==='members')renderMembers();if(p==='debts')renderDebts();if(p==='dashboard')renderDashboard();if(p==='reports')renderReport();if(p==='expenses')renderExpenses();if(p==='officeFinance')renderOfficeFinance();if(p==='archive')renderArchive();}
