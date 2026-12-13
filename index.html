@@ -499,16 +499,19 @@ function calcContract(c){
  const caretakerOfficeApplied=Math.min(office,caretakerOfficeCharge),caretakerPoolApplied=Math.min(pool,caretakerPoolCharge);
  const officeBase=office-caretakerOfficeApplied,poolAfterCaretaker=pool-caretakerPoolApplied;
  const hasJanitor=!!c.hasJanitor&&!!String(c.janitorName||'').trim(),janitorName=hasJanitor?String(c.janitorName).trim():'',janitorRequested=hasJanitor?Math.max(0,Number(c.janitorAmount)||0):0,janitorApplied=Math.min(poolAfterCaretaker,janitorRequested),poolAfterJanitor=poolAfterCaretaker-janitorApplied;
- // One common advisor-fee base: after the caretaker's fixed deduction and any janitor payment.
- // File fee and visit fee are each calculated independently from this same base, never sequentially.
+ // واحد مبنای مشاور: فقط پس از کسر آبدارچی و سرایدار.
+ // حق فایل و حق بازدید باید مستقل و هم‌زمان از همین مبنا درصدگیری شوند؛ هیچ‌کدام مبنای دیگری را کم نمی‌کند.
  const advisorFeeBase=poolAfterJanitor;
+ const percentAmount=(base,percent)=>Math.round(base*Math.max(0,Math.min(100,Number(percent)||0))/100);
  const fileRate=hasAgency?0:(c.type==='new'?st.newFile:st.normal);
  let partners=Array.isArray(c.filePartners)?c.filePartners:[];if(!partners.length&&c.mainAdvisor&&!hasAgency)partners=[{id:c.mainAdvisor}];
- const fileBase=advisorFeeBase;const fileTotal=partners.length?Math.round(advisorFeeBase*fileRate/100):0;
+ const fileBase=advisorFeeBase;
+ const fileTotal=partners.length?percentAmount(advisorFeeBase,fileRate):0;
  const alloc={};const add=(id,amount,kind)=>{if(!id)return;alloc[id]??={file:0,visit:0,manager:0,main:0,total:0};alloc[id][kind]+=amount;alloc[id].total+=amount};
  let fileAssigned=0;const fileCount=partners.length;partners.forEach((p,i)=>{let amount=fileCount?Math.round(fileTotal/fileCount):0;if(i===fileCount-1)amount=fileTotal-fileAssigned;fileAssigned+=amount;add(p.id,amount,'file')});
+ // حق بازدید نیز از advisorFeeBase محاسبه می‌شود، نه از مبلغ پس از کسر حق فایل.
+ let visitTotal=0,visitDetails=[];(c.visitors||[]).forEach(v=>{const rate=Math.max(0,Math.min(100,Number(v.percent??(Number(v.count)>=3?st.visitHigh:st.visitLow))||0));const amount=percentAmount(advisorFeeBase,rate);visitTotal+=amount;add(v.id,amount,'visit');visitDetails.push({...v,rate,amount})});
  const afterFile=advisorFeeBase-fileTotal;
- let visitTotal=0,visitDetails=[];(c.visitors||[]).forEach(v=>{const rate=Math.max(0,Math.min(100,Number(v.percent??(Number(v.count)>=3?st.visitHigh:st.visitLow))||0));const amount=Math.round(advisorFeeBase*rate/100);visitTotal+=amount;add(v.id,amount,'visit');visitDetails.push({...v,rate,amount})});
  let managerContract=0,managerOffice=0;const managerSplits=Array.isArray(c.contractManagers)?c.contractManagers:(c.contractManager?[{id:c.contractManager,percent:Number(c.contractManagerPercent)||5}]:[]);let managerPercentTotal=0;managerSplits.forEach(m=>{let pct=Math.max(0,Number(m.percent)||0),amount=Math.round(officeBase*pct/100);managerPercentTotal+=pct;managerContract+=amount;add(m.id,amount,'manager')});
  // Manager-contract shares are paid only from the office's remainder after the caretaker's fixed 300,000 toman deduction.
  // The advisor pool is reserved for caretaker (500,000), file fee, visit fee, and advisor allocation only.
