@@ -241,6 +241,177 @@ body.light .detail-dialog{background:#fff;color:#172236;border-color:#d8c49b;box
 @media(max-width:700px){.member-report-filters{grid-template-columns:1fr}.member-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.member-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-section-break{margin-top:10px}}
 
 .is-disabled{opacity:.48;filter:saturate(.55);pointer-events:none}.is-disabled select,.is-disabled button{cursor:not-allowed}
+
+
+/* BAMIN V16.1 — accessible adaptive contract-entry panels (visual-only) */
+#contractForm .formgrid > .field.full:has(> .form-section-break),
+#contractForm .formgrid > #filePartnersField{
+  --entry-accent:#c49a50;
+  background:linear-gradient(145deg,rgba(30,48,70,.98),rgba(20,34,52,.98))!important;
+  border:1px solid #52647b!important;
+  border-right:4px solid var(--entry-accent)!important;
+  border-radius:15px!important;
+  padding:15px!important;
+  box-shadow:0 7px 20px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.035);
+  min-width:0;
+}
+#contractForm #filePartnersField{--entry-accent:#d0a34f}
+#contractForm .field.full:has(#customerPartnerRows){--entry-accent:#79a9e8}
+#contractForm .field.full:has(#visitorRows){--entry-accent:#42b99b}
+#contractForm .field.full:has(#meetingRows){--entry-accent:#ad91df}
+#contractForm .field.full:has(> .form-section-break) > .form-section-break,
+#contractForm #filePartnersField > .form-section-break{
+  margin:0 0 12px!important;padding:0 10px 9px!important;
+  border:0!important;border-bottom:1px solid rgba(190,205,225,.2)!important;
+  border-right:3px solid var(--entry-accent)!important;border-radius:0!important;
+  background:transparent!important;gap:3px;
+}
+#contractForm .field.full:has(> .form-section-break) > .form-section-break strong,
+#contractForm #filePartnersField > .form-section-break strong{
+  color:#f3f5fa!important;font-size:14px!important;font-weight:800!important;line-height:1.9;
+}
+#contractForm .field.full:has(> .form-section-break) > .form-section-break span,
+#contractForm #filePartnersField > .form-section-break span{
+  color:#c2cede!important;font-size:12px!important;line-height:1.9;
+}
+#contractForm .field label{color:#e0e7f0;font-size:13px;font-weight:700;line-height:1.9}
+#contractForm .hint{color:#c0ccdc;font-size:12px;line-height:2}
+#contractForm .partner-editor{background:#111f32;border-color:#465b75}
+#contractForm .partner-editor select,#contractForm .partner-editor input{
+  background:#0d192a;color:#f5f7fb;border-color:#526781;min-height:43px;font-size:13px;
+}
+#contractForm .field input,#contractForm .field select,#contractForm .field textarea{
+  border-color:#52647b;background:#101e31;color:#f5f7fb;
+}
+#contractForm .field input::placeholder,#contractForm .field textarea::placeholder{color:#9eacc0;opacity:1}
+#contractForm .field input:focus,#contractForm .field select:focus,#contractForm .field textarea:focus,
+#contractForm .partner-editor input:focus,#contractForm .partner-editor select:focus{
+  border-color:#e0bd78;box-shadow:0 0 0 3px rgba(224,189,120,.16);outline:0;
+}
+#contractForm .field.full:has(> .form-section-break) .btn.small,
+#contractForm #filePartnersField .btn.small{font-weight:800;min-height:40px}
+#contractForm .form-section-break:not(.field .form-section-break){border-right-width:4px}
+
+/* Daylight palette: cool porcelain surfaces, deep ink typography, restrained accents */
+body.light #contractForm .field.full:has(> .form-section-break),
+body.light #contractForm #filePartnersField{
+  background:linear-gradient(145deg,#ffffff,#f1f5fa)!important;
+  border-color:#cbd5e2!important;
+  box-shadow:0 7px 22px rgba(35,53,78,.07),inset 0 1px 0 #fff;
+}
+body.light #contractForm .field.full:has(> .form-section-break) > .form-section-break,
+body.light #contractForm #filePartnersField > .form-section-break{border-bottom-color:#dbe3ed!important}
+body.light #contractForm .field.full:has(> .form-section-break) > .form-section-break strong,
+body.light #contractForm #filePartnersField > .form-section-break strong{color:#182942!important}
+body.light #contractForm .field.full:has(> .form-section-break) > .form-section-break span,
+body.light #contractForm #filePartnersField > .form-section-break span{color:#53647b!important}
+body.light #contractForm .field label{color:#263951!important;font-weight:800}
+body.light #contractForm .hint{color:#52647a!important}
+body.light #contractForm .partner-editor{background:#eaf0f7;border-color:#cbd6e3}
+body.light #contractForm .partner-editor select,body.light #contractForm .partner-editor input,
+body.light #contractForm .field input,body.light #contractForm .field select,body.light #contractForm .field textarea{
+  background:#fff!important;color:#17283f!important;border-color:#bac8d8!important;
+}
+body.light #contractForm .field input::placeholder,body.light #contractForm .field textarea::placeholder{color:#77869a!important}
+body.light #contractForm .partner-editor select:focus,body.light #contractForm .partner-editor input:focus,
+body.light #contractForm .field input:focus,body.light #contractForm .field select:focus,body.light #contractForm .field textarea:focus{
+  border-color:#a77b35!important;box-shadow:0 0 0 3px rgba(167,123,53,.13)!important;
+}
+body.light #contractForm .field.full:has(> .form-section-break) .btn.small,
+body.light #contractForm #filePartnersField .btn.small{background:#e8edf4;color:#243750;border-color:#c5d0de}
+body.light #contractForm .field.full:has(#customerPartnerRows){--entry-accent:#477fb8}
+body.light #contractForm .field.full:has(#visitorRows){--entry-accent:#21866f}
+body.light #contractForm .field.full:has(#meetingRows){--entry-accent:#7656ad}
+@media(max-width:700px){
+ #contractForm .field.full:has(> .form-section-break),#contractForm #filePartnersField{padding:12px!important;border-radius:13px!important}
+ #contractForm .field label{font-size:13px}
+ #contractForm .hint{font-size:11.5px;line-height:2}
+ #contractForm .partner-editor select,#contractForm .partner-editor input{font-size:12px;min-height:42px}
+}
+
+
+
+/* BAMIN V16.2 — stronger visual hierarchy for contract entry; presentation only */
+#contractForm .formgrid > .form-section-break{
+  grid-column:1/-1!important; width:100%; min-width:0;
+  display:flex!important; flex-direction:column; align-items:flex-start; gap:3px!important;
+  margin:15px 0 2px!important; padding:12px 15px!important;
+  border:1px solid #526a88!important; border-right:6px solid #75a8df!important;
+  border-radius:13px!important;
+  background:linear-gradient(110deg,rgba(55,83,119,.62),rgba(29,47,70,.96))!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.07);
+}
+#contractForm .formgrid > .form-section-break strong{color:#fff!important;font-size:14px!important;font-weight:900!important;line-height:1.8}
+#contractForm .formgrid > .form-section-break span{color:#d5e1f0!important;font-size:11.5px!important;line-height:1.8}
+#contractForm .formgrid > .form-section-break:nth-child(2){border-right-color:#d5a84e!important;background:linear-gradient(110deg,rgba(111,82,35,.58),rgba(48,41,29,.98))!important}
+#contractForm .formgrid > .form-section-break:nth-child(11){border-right-color:#6fa8e6!important;background:linear-gradient(110deg,rgba(46,83,126,.62),rgba(29,47,70,.98))!important}
+#contractForm .formgrid > .form-section-break:nth-child(15){border-right-color:#6cc3aa!important;background:linear-gradient(110deg,rgba(35,100,83,.58),rgba(25,55,52,.98))!important}
+#contractForm .formgrid > .form-section-break:nth-child(21){border-right-color:#d18d79!important;background:linear-gradient(110deg,rgba(113,62,57,.56),rgba(57,39,42,.98))!important}
+#contractForm .formgrid > .form-section-break:nth-child(25){border-right-color:#ad91df!important;background:linear-gradient(110deg,rgba(91,70,132,.56),rgba(43,39,68,.98))!important}
+#contractForm .formgrid > .field:not(.full){
+  padding:10px 11px!important; border:1px solid rgba(139,160,187,.27)!important;
+  border-radius:11px!important; background:rgba(255,255,255,.035)!important;
+}
+#contractForm .formgrid > .field.full:has(> .form-section-break),
+#contractForm #filePartnersField{
+  border-width:1px!important; border-right-width:5px!important;
+  border-radius:15px!important; padding:16px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.055)!important;
+}
+#contractForm #filePartnersField{--entry-accent:#e0b65f;background:linear-gradient(145deg,rgba(77,60,34,.58),rgba(28,35,45,.98))!important;border-color:#927443!important}
+#contractForm .field.full:has(#customerPartnerRows){--entry-accent:#80b5ed;background:linear-gradient(145deg,rgba(40,72,111,.58),rgba(25,39,59,.98))!important;border-color:#557da9!important}
+#contractForm .field.full:has(#visitorRows){--entry-accent:#70cbb0;background:linear-gradient(145deg,rgba(33,91,77,.58),rgba(23,47,47,.98))!important;border-color:#4f9a85!important}
+#contractForm .field.full:has(#meetingRows){--entry-accent:#b79be8;background:linear-gradient(145deg,rgba(77,59,116,.6),rgba(34,33,57,.98))!important;border-color:#8069ad!important}
+#contractForm .field.full:has(> .form-section-break) > .form-section-break,
+#contractForm #filePartnersField > .form-section-break{
+  border-bottom:1px solid rgba(220,232,246,.28)!important;
+  border-right:5px solid var(--entry-accent)!important;
+  border-radius:7px!important; padding:3px 11px 10px!important; margin:0 0 14px!important;
+  background:rgba(255,255,255,.045)!important;
+}
+#contractForm .field.full:has(> .form-section-break) > .form-section-break strong,
+#contractForm #filePartnersField > .form-section-break strong{color:#fff!important;font-size:14px!important;font-weight:900!important}
+#contractForm .field.full:has(> .form-section-break) > .form-section-break span,
+#contractForm #filePartnersField > .form-section-break span{color:#d6e0ed!important}
+#contractForm .field.full:has(> .form-section-break) .hint,
+#contractForm #filePartnersField .hint{color:#d1dbea!important}
+#contractForm .field.full:has(> .form-section-break) .btn.small,
+#contractForm #filePartnersField .btn.small{border:1px solid var(--entry-accent)!important;background:rgba(255,255,255,.09)!important;color:#fff!important}
+#contractForm .field.full:has(> .form-section-break) .field{padding:10px!important;border:1px solid rgba(205,220,238,.2);border-radius:10px;background:rgba(0,0,0,.10)}
+
+/* Light theme: separate porcelain panels with dark ink and clear category accents */
+body.light #contractForm .formgrid > .form-section-break{
+  background:linear-gradient(110deg,#e5edf7,#f4f7fb)!important;
+  border-color:#c3d0df!important;box-shadow:0 5px 15px rgba(31,52,78,.08),inset 0 1px 0 #fff!important;
+}
+body.light #contractForm .formgrid > .form-section-break strong{color:#172b45!important}
+body.light #contractForm .formgrid > .form-section-break span{color:#4c6078!important}
+body.light #contractForm .formgrid > .form-section-break:nth-child(2){background:linear-gradient(110deg,#fbf0d9,#fffaf0)!important;border-color:#e5d2a8!important}
+body.light #contractForm .formgrid > .form-section-break:nth-child(11){background:linear-gradient(110deg,#e5effb,#f5f8fd)!important;border-color:#bfd1e7!important}
+body.light #contractForm .formgrid > .form-section-break:nth-child(15){background:linear-gradient(110deg,#e3f3ee,#f5faf8)!important;border-color:#bddfd3!important}
+body.light #contractForm .formgrid > .form-section-break:nth-child(21){background:linear-gradient(110deg,#f8eae7,#fdf7f5)!important;border-color:#e6c9c1!important}
+body.light #contractForm .formgrid > .form-section-break:nth-child(25){background:linear-gradient(110deg,#eee9f8,#faf8fd)!important;border-color:#d4c9e9!important}
+body.light #contractForm .formgrid > .field:not(.full){background:#f8fafd!important;border-color:#d5deea!important;box-shadow:0 2px 8px rgba(31,52,78,.035)}
+body.light #contractForm #filePartnersField{background:linear-gradient(145deg,#fff9eb,#fffdf8)!important;border-color:#d9bd82!important}
+body.light #contractForm .field.full:has(#customerPartnerRows){background:linear-gradient(145deg,#eef5fd,#fbfdff)!important;border-color:#9ebcde!important}
+body.light #contractForm .field.full:has(#visitorRows){background:linear-gradient(145deg,#eaf7f2,#fbfefd)!important;border-color:#9bcfbd!important}
+body.light #contractForm .field.full:has(#meetingRows){background:linear-gradient(145deg,#f2eefb,#fdfcff)!important;border-color:#b9a8dc!important}
+body.light #contractForm .field.full:has(> .form-section-break) > .form-section-break,
+body.light #contractForm #filePartnersField > .form-section-break{background:rgba(255,255,255,.72)!important;border-bottom-color:#d4deea!important}
+body.light #contractForm .field.full:has(> .form-section-break) > .form-section-break strong,
+body.light #contractForm #filePartnersField > .form-section-break strong{color:#172b45!important}
+body.light #contractForm .field.full:has(> .form-section-break) > .form-section-break span,
+body.light #contractForm #filePartnersField > .form-section-break span,
+body.light #contractForm .field.full:has(> .form-section-break) .hint,
+body.light #contractForm #filePartnersField .hint{color:#435a73!important}
+body.light #contractForm .field.full:has(> .form-section-break) .btn.small,
+body.light #contractForm #filePartnersField .btn.small{background:#fff!important;color:#203752!important;border-color:var(--entry-accent)!important}
+body.light #contractForm .field.full:has(> .form-section-break) .field{background:rgba(255,255,255,.76)!important;border-color:#d5deea!important}
+@media(max-width:700px){
+ #contractForm .formgrid > .form-section-break{padding:11px 12px!important;margin-top:12px!important}
+ #contractForm .formgrid > .field:not(.full){padding:9px!important}
+ #contractForm .formgrid > .field.full:has(> .form-section-break),#contractForm #filePartnersField{padding:12px!important}
+}
 </style>
 </head>
 <body>
