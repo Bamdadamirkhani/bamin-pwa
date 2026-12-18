@@ -1,5 +1,5 @@
-/* BAMIN V16.2 — offline application shell */
-const CACHE_NAME = 'bamin-v16.2-shell';
+/* BAMIN V17.3 — offline application shell */
+const CACHE_NAME = 'bamin-v17.6-shell';
 const APP_SHELL = [
   './',
   './index.html',
